@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: lnbits/lnbits
-          ref: 8cb59c1d92a57280687e5729b7a15babe443eef2
+          ref: 65ac92cb83845e841560c122f2f4f53720c8f9ae
           path: .ci/core
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -38,10 +38,6 @@ jobs:
           node-version: '24'
       - name: Run unit tests and check the UI, WIT and permissions
         run: make check
-      - name: Rebuild the component and check the committed guest bundle
-        run: |
-          make build JCO="npx --yes @bytecodealliance/jco@1.37.0"
-          git diff --exit-code -- dev/dist/index.js
       - uses: astral-sh/setup-uv@v10.4.0
         with:
           python-version: '3.12'
@@ -49,7 +45,16 @@ jobs:
       - name: Install locked LNbits dependencies
         working-directory: .ci/core
         run: uv sync --locked
-      - name: Test the compiled component and validate the rebuilt package
+      - name: Test the committed component on the LNbits host
+        env:
+          PYTHONPATH: ${{ env.LNBITS_CORE_PATH }}
+          PYTHON: ${{ env.LNBITS_CORE_PATH }}/.venv/bin/python
+        run: make runtime-check
+      - name: Rebuild the component and check the committed guest bundle
+        run: |
+          make build JCO="npx --yes @bytecodealliance/jco@1.37.0"
+          git diff --exit-code -- dev/dist/index.js
+      - name: Test the rebuilt component and validate the package
         env:
           PYTHONPATH: ${{ env.LNBITS_CORE_PATH }}
           PYTHON: ${{ env.LNBITS_CORE_PATH }}/.venv/bin/python

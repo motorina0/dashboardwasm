@@ -57,7 +57,7 @@ cannot be recalled. Concurrent edits to one record use last-write-wins behavior.
 ## Compatibility and differences
 
 Requires LNbits 1.8.0-rc1 with public web manifests, header control, file downloads
-and HTML printing. Tested against [LNbits dev 8cb59c1](https://github.com/lnbits/lnbits/commit/8cb59c1d92a57280687e5729b7a15babe443eef2).
+and HTML printing. Tested against [LNbits dev 65ac92cb](https://github.com/lnbits/lnbits/commit/65ac92cb83845e841560c122f2f4f53720c8f9ae).
 
 - The sandbox opens links through the parent confirmation dialog in a new tab.
 - Each public page hides the header. Core builds the browser manifest at
