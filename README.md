@@ -90,7 +90,8 @@ two-owner isolation, denied permissions, invalid links, manifest scope,
 PNG validation, download permission revocation and deletion/reassignment.
 It does not use a live account or wallet.
 
-The package and SHA-256 checksum are in `dist/`. The installer-validated ZIP has
+`make package` generates the ZIP and SHA-256 checksum in `dist/`. These files
+are excluded from Git. The installer-validated ZIP has
 one top-level `dashboardwasm/` directory containing configuration, the built WASM
 component, WIT, UI, static assets, schema, migrations, README and licenses. Python
 development helpers are excluded from the installable archive.

@@ -38,8 +38,6 @@ jobs:
           node-version: '24'
       - name: Run unit tests and check the UI, WIT and permissions
         run: make check
-      - name: Verify the committed package checksum
-        run: cd dist && sha256sum --check *.zip.sha256
       - name: Rebuild the component and check the committed guest bundle
         run: |
           make build JCO="npx --yes @bytecodealliance/jco@1.37.0"
